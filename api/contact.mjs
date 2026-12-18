@@ -40,8 +40,9 @@ export async function POST(request) {
         });
 
         if (!response.ok) {
-            throw new Error("Email request failed.");
-        }
+    console.error("Resend status:", response.status);
+    throw new Error("Email request failed.");
+}
 
         return Response.json({ success: true });
     } catch {
