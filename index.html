@@ -247,20 +247,51 @@
 </div>
         </div>
 
-            <div class="contact-box autoBlur">
-                <p>Whether you're looking to build a new website, improve your existing platform or bring a unique project to file. I'm here to help ☺.</p>
+        <div class="contact-box autoBlur">
+    <p>Whether you're looking to build a new website,
+     improve your existing platform or bring a unique project to field. 
+     I'm here to help ☺.</p>
 
-                <p>Full Name</p>
-                <input type="text" placeholder="Your Full Name">
+            <form id="contact-form">
+    <label for="contact-name">Full Name</label>
+    <input
+        id="contact-name"
+        name="name"
+        type="text"
+        placeholder="Your Full Name"
+        autocomplete="name"
+        required
+    >
 
-                <p>Email Address</p>
-                <input type="text" placeholder="Your Email">
+    <label for="contact-email">Email Address</label>
+    <input
+        id="contact-email"
+        name="email"
+        type="email"
+        placeholder="Your Email"
+        autocomplete="email"
+        required
+    >
 
-                <p>Your Message</p>
-                <input class="input-message" type="text" placeholder="Share your thoughts...." >
+    <label for="contact-message">Your Message</label>
+    <textarea
+        id="contact-message"
+        name="message"
+        placeholder="Share your thoughts…"
+        rows="5"
+        required
+    ></textarea>
 
-                <button><i class="fa-solid fa-paper-plane"></i>Send Message</button>
-            </div>
+    <button type="submit">
+        <i class="fa-solid fa-paper-plane"></i>Send Message
+    </button>
+
+    <p id="form-status" aria-live="polite"></p>
+</form>
+
+</div>
+
+
        </section>
 
        <footer>
