@@ -45,10 +45,12 @@ export async function POST(request) {
 }
 
         return Response.json({ success: true });
-    } catch {
-        return Response.json(
-            { error: "Could not send email." },
-            { status: 500 }
-        );
-    }
+    } catch (error) {
+    console.error("Contact email error:", error.name, error.message);
+
+    return Response.json(
+        { error: "Could not send email." },
+        { status: 500 }
+    );
+}
 }
