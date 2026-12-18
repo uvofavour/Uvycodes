@@ -58,5 +58,44 @@ document.addEventListener("click", function(event){
 })
 
 
+// Contact Form
+
+const contactForm = document.querySelector("#contact-form");
+const formStatus = document.querySelector("#form-status");
+const submitButton = contactForm.querySelector('button[type="submit"]');
+
+contactForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    submitButton.disabled = true;
+    formStatus.textContent = "Sending your message...";
+
+    const details = Object.fromEntries(new FormData(contactForm));
+
+    try {
+        const response = await fetch("/api/contact", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(details)
+        });
+
+        if (!response.ok) {
+            throw new Error("The message could not be sent.");
+        }
+
+        formStatus.textContent = "Your message was sent!";
+        contactForm.reset();
+
+    } catch (error) {
+        formStatus.textContent = "Couldn't send your message. Please try again.";
+        console.error(error);
+
+    } finally {
+        submitButton.disabled = false;
+    }
+});
+
 
 
