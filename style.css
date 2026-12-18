@@ -618,6 +618,8 @@ header ul a{
 }
 
 /* Contact Section */
+
+
 .contact-section{
     width: 80%;
     height: 100vh;
@@ -665,21 +667,36 @@ header ul a{
     text-wrap: nowrap;
 }
 
-.contact-box p{
+.contact-box > p{
     max-width: 400px;
     margin-top: 30px;
     margin-bottom: 5px;
 }
 
-.contact-box input{
+.contact-box label{
+    display: block;
+    margin-top: 20px;
+    margin-bottom: 5px;
+}
+
+.contact-box input,
+.contact-box textarea{
+    box-sizing: border-box;
+    display: block;
+    width: 80%;
+    height: 40px;
     padding: 7.5px 30px;
     background-color: lightgray;
-    width: 80%;
-    height: 25px;
     border: none;
     outline: none;
     border-top-right-radius: 10px;
     border-bottom-right-radius: 10px;
+    font: inherit;
+    color: #222;
+}
+
+.contact-box textarea{
+    resize: vertical;
 }
 
 .contact-box button{
